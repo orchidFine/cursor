@@ -61,6 +61,26 @@
 7. **Reporting**: tự động cập nhật BCTC, thuế GTGT, cashflow.
 8. **Feedback Loop**: AI học từ các sửa đổi của kế toán.
 
+### 4.1.1 Sơ đồ luồng tổng thể (Mermaid)
+```mermaid
+flowchart TD
+    A[Input: Ảnh hóa đơn / PDF / E-Invoice API] --> A1[Hộp thư chứng từ]
+    A1 --> B[AI Extraction: OCR + NLP]
+    B --> C[Validation: kiểm tra thuế + chống trùng lặp]
+    C --> D[Auto-Categorization: gợi ý định khoản]
+    C --> K[Risk Alert: NCC trong danh sách đen]
+    K --> E[Review: Kế toán xác nhận]
+    D --> E
+    E --> F{Cần phê duyệt?}
+    F -- Có --> G[Zalo Mini App: Giám đốc phê duyệt]
+    F -- Không --> H[Posting: Ghi sổ kép]
+    G --> H
+    H --> I[Reporting: BCTC / Thuế GTGT / Cashflow]
+    E --> J[Feedback Loop: AI học từ sửa đổi]
+    J --> B
+    H -.-> L[Audit Log: truy vết 100% thao tác]
+```
+
 ### 4.2 Kiến trúc tổng thể
 - **Microservices**: Accounting, Inventory, CRM, Auth/RBAC, Document Ingestion, AI Engine, Reporting, Integration Hub.
 - **Data Layer**: Database theo double-entry bookkeeping, audit trail bắt buộc.
