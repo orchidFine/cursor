@@ -287,3 +287,163 @@ flowchart TD
 - Demo 2 tuần/lần, vòng phản hồi từ Early Adopters.
 - QA automation cho workflow kế toán.
 
+---
+
+## 15) User Stories/Backlog & Acceptance Criteria chi tiết
+
+### Epic A: Tiếp nhận chứng từ & AI Extraction
+- **US-01 (P0) - Tiếp nhận chứng từ đa kênh**
+  - *Với vai trò* nhân viên kế toán, *tôi muốn* tải lên hóa đơn từ ảnh/PDF/email/e-invoice API *để* gom chứng từ về một nơi xử lý.
+  - **Acceptance Criteria:**
+    - Given người dùng tải lên ảnh/PDF hợp lệ, when upload thành công, then chứng từ xuất hiện trong "Hộp thư chứng từ" trong ≤ 60 giây.
+    - Given chứng từ đến từ email hoặc API, when hệ thống đồng bộ, then tự động gắn nguồn và thời gian tiếp nhận.
+    - Given file không hợp lệ (quá dung lượng/định dạng), when upload, then hiển thị lỗi rõ ràng và không tạo chứng từ.
+
+- **US-02 (P0) - Phân loại trạng thái chứng từ**
+  - *Với vai trò* kế toán trưởng, *tôi muốn* chứng từ có trạng thái rõ ràng *để* theo dõi tiến độ xử lý.
+  - **Acceptance Criteria:**
+    - Given chứng từ mới, when chưa xử lý, then trạng thái hiển thị "Chưa xử lý".
+    - Given AI xử lý xong, when đủ dữ liệu, then trạng thái là "Sẵn sàng xác nhận".
+    - Given chứng từ bị từ chối hoặc lỗi, then trạng thái hiển thị rõ lý do.
+
+- **US-03 (P0) - OCR & bóc tách dữ liệu**
+  - *Với vai trò* kế toán, *tôi muốn* AI bóc tách thông tin chính từ hóa đơn *để* giảm nhập liệu thủ công.
+  - **Acceptance Criteria:**
+    - Given hóa đơn hợp lệ, when AI xử lý, then bóc tách tối thiểu MST, nhà cung cấp, ngày, thuế, tổng tiền.
+    - Given độ tin cậy thấp, when AI trả kết quả, then trường dữ liệu được đánh dấu cần kiểm tra.
+    - Given thiếu trường bắt buộc, then hệ thống yêu cầu bổ sung trước khi ghi sổ.
+
+- **US-04 (P1) - Sửa dữ liệu bóc tách**
+  - *Với vai trò* kế toán, *tôi muốn* chỉnh sửa thông tin AI bóc tách *để* đảm bảo đúng dữ liệu.
+  - **Acceptance Criteria:**
+    - Given người dùng sửa trường dữ liệu, when lưu, then thay đổi được ghi vào audit log.
+    - Given chỉnh sửa định khoản, when xác nhận, then AI ghi nhận để học cho lần sau.
+    - Given nhập sai định dạng (ngày, số tiền), then hệ thống cảnh báo và không cho lưu.
+
+### Epic B: Validation, Risk & Control Points
+- **US-05 (P0) - Xác thực hóa đơn với cơ quan thuế**
+  - *Với vai trò* kế toán trưởng, *tôi muốn* kiểm tra tính hợp lệ của hóa đơn *để* tránh rủi ro pháp lý.
+  - **Acceptance Criteria:**
+    - Given hóa đơn từ e-invoice API, when kiểm tra, then trả về trạng thái "Hợp lệ/Không hợp lệ".
+    - Given hóa đơn không hợp lệ, then hệ thống chặn ghi sổ và yêu cầu xử lý.
+    - Given lỗi kết nối, then hiển thị trạng thái "Chờ xác thực" và cho phép thử lại.
+
+- **US-06 (P0) - Chống trùng lặp**
+  - *Với vai trò* kế toán, *tôi muốn* hệ thống phát hiện hóa đơn trùng *để* tránh hạch toán khống.
+  - **Acceptance Criteria:**
+    - Given hệ thống phát hiện trùng theo số hóa đơn + MST + ngày, then gắn cờ "Trùng lặp".
+    - Given chứng từ trùng, then chặn ghi sổ cho đến khi xử lý.
+    - Given người dùng xác nhận chứng từ không trùng, then cần ghi rõ lý do và lưu audit log.
+
+- **US-07 (P1) - Cảnh báo rủi ro nhà cung cấp**
+  - *Với vai trò* kế toán trưởng, *tôi muốn* cảnh báo NCC trong danh sách đen *để* giảm rủi ro thuế.
+  - **Acceptance Criteria:**
+    - Given NCC thuộc danh sách đen, then chứng từ hiển thị cảnh báo màu đỏ.
+    - Given chứng từ có cảnh báo, then yêu cầu phê duyệt của giám đốc trước khi ghi sổ.
+    - Given NCC được gỡ khỏi danh sách, then cảnh báo không còn hiển thị.
+
+### Epic C: Định khoản, phê duyệt & ghi sổ
+- **US-08 (P0) - Gợi ý định khoản tự động**
+  - *Với vai trò* kế toán, *tôi muốn* hệ thống gợi ý định khoản *để* xử lý nhanh hơn.
+  - **Acceptance Criteria:**
+    - Given chứng từ hợp lệ, when AI gợi ý, then hiển thị Nợ/Có kèm mức độ tin cậy.
+    - Given người dùng sửa định khoản, then hệ thống lưu lịch sử và cải thiện đề xuất.
+    - Given không có lịch sử phù hợp, then hệ thống dùng định khoản mặc định do admin cấu hình.
+
+- **US-09 (P0) - Phê duyệt qua Zalo Mini App**
+  - *Với vai trò* giám đốc, *tôi muốn* phê duyệt chi phí trên Zalo *để* không bị chậm trễ.
+  - **Acceptance Criteria:**
+    - Given chứng từ cần phê duyệt, when gửi, then giám đốc nhận thông báo trên Zalo.
+    - Given giám đốc duyệt/từ chối, then trạng thái cập nhật trong ERP thời gian thực.
+    - Given từ chối, then yêu cầu lý do và thông báo lại cho kế toán.
+
+- **US-10 (P0) - Ghi sổ kép (double-entry)**
+  - *Với vai trò* kế toán trưởng, *tôi muốn* ghi sổ theo bút toán kép *để* đảm bảo cân đối.
+  - **Acceptance Criteria:**
+    - Given chứng từ đã xác nhận/duyệt, when ghi sổ, then tổng Nợ = tổng Có.
+    - Given lỗi cân đối, then hệ thống chặn và hiển thị thông báo.
+    - Given ghi sổ thành công, then cập nhật sổ cái, sổ quỹ và kho liên quan.
+
+### Epic D: Báo cáo & tuân thủ
+- **US-11 (P0) - Báo cáo tài chính theo TT200**
+  - *Với vai trò* kế toán trưởng, *tôi muốn* kết xuất BCTC chuẩn TT200 *để* nộp đúng hạn.
+  - **Acceptance Criteria:**
+    - Given dữ liệu đã ghi sổ, when kết xuất, then tạo được Bảng cân đối kế toán và KQKD.
+    - Given người dùng chọn kỳ báo cáo, then báo cáo phản ánh đúng kỳ.
+    - Given báo cáo xuất PDF/Excel, then định dạng chuẩn và dễ in ấn.
+
+- **US-12 (P1) - Tờ khai thuế GTGT**
+  - *Với vai trò* kế toán, *tôi muốn* tạo tờ khai GTGT tự động *để* giảm sai sót.
+  - **Acceptance Criteria:**
+    - Given hóa đơn đầu vào/ra hợp lệ, when tạo tờ khai, then tổng thuế đúng với dữ liệu sổ.
+    - Given có hóa đơn bị loại, then hệ thống tự loại khỏi tờ khai và nêu lý do.
+    - Given xuất tờ khai, then hỗ trợ XML/PDF theo chuẩn.
+
+### Epic E: Ngân hàng & đối soát
+- **US-13 (P1) - Đồng bộ sao kê ngân hàng**
+  - *Với vai trò* kế toán, *tôi muốn* đồng bộ sao kê tự động *để* đối soát nhanh.
+  - **Acceptance Criteria:**
+    - Given cấu hình Open Banking, when đồng bộ, then sao kê mới được tải về theo lịch.
+    - Given lỗi kết nối, then ghi log và thông báo cho admin.
+    - Given sao kê đã nhập, then không tạo bản ghi trùng.
+
+- **US-14 (P1) - Đối soát tự động (AI Reconciliation)**
+  - *Với vai trò* kế toán, *tôi muốn* hệ thống tự match sao kê với bút toán *để* tiết kiệm thời gian.
+  - **Acceptance Criteria:**
+    - Given sao kê và bút toán, when đối soát, then hiển thị danh sách match và unmatched.
+    - Given match tự động, then tỷ lệ match hiển thị và cho phép xác nhận nhanh.
+    - Given không match, then cho phép match thủ công và ghi audit log.
+
+### Epic F: Dự báo dòng tiền & cảnh báo
+- **US-15 (P2) - Dự báo dòng tiền 30-60 ngày**
+  - *Với vai trò* chủ doanh nghiệp, *tôi muốn* dự báo dòng tiền *để* ra quyết định sớm.
+  - **Acceptance Criteria:**
+    - Given dữ liệu thu/chi lịch sử, when dự báo, then hiển thị đồ thị 30-60 ngày.
+    - Given thiếu dữ liệu, then hiển thị cảnh báo về độ tin cậy.
+    - Given dòng tiền âm trong tương lai, then hiển thị cảnh báo rủi ro.
+
+### Epic G: Kho & CRM tích hợp
+- **US-16 (P1) - Cảnh báo tồn kho thấp**
+  - *Với vai trò* quản lý kho, *tôi muốn* cảnh báo khi tồn kho thấp *để* chủ động nhập hàng.
+  - **Acceptance Criteria:**
+    - Given tồn kho dưới ngưỡng, then cảnh báo xuất hiện trên dashboard.
+    - Given cảnh báo tồn kho, then có thể tạo yêu cầu mua hàng.
+    - Given thay đổi ngưỡng, then cảnh báo cập nhật theo cấu hình mới.
+
+- **US-17 (P2) - Liên kết CRM -> hóa đơn -> kế toán**
+  - *Với vai trò* nhân viên bán hàng, *tôi muốn* đơn hàng CRM tạo hóa đơn và bút toán tự động *để* giảm thao tác.
+  - **Acceptance Criteria:**
+    - Given đơn hàng được xác nhận, then hệ thống tạo hóa đơn bán hàng.
+    - Given hóa đơn tạo, then tự sinh bút toán doanh thu.
+    - Given đơn hàng bị hủy, then bút toán liên quan được đảo ngược.
+
+### Epic H: Quản trị, phân quyền & audit
+- **US-18 (P0) - Phân quyền theo vai trò (RBAC)**
+  - *Với vai trò* admin, *tôi muốn* phân quyền theo vai trò *để* đảm bảo đúng trách nhiệm.
+  - **Acceptance Criteria:**
+    - Given role "Kế toán", then chỉ có quyền xem/sửa chứng từ kế toán.
+    - Given role "Giám đốc", then chỉ phê duyệt và xem báo cáo tổng quan.
+    - Given thay đổi quyền, then áp dụng ngay không cần đăng nhập lại.
+
+- **US-19 (P0) - Audit log đầy đủ**
+  - *Với vai trò* kiểm toán nội bộ, *tôi muốn* xem audit log *để* truy vết thao tác.
+  - **Acceptance Criteria:**
+    - Given thao tác chỉnh sửa/duyệt, then audit log ghi người dùng, thời gian, thay đổi.
+    - Given truy vấn audit log, then lọc được theo người dùng, module, thời gian.
+    - Given xuất audit log, then hỗ trợ CSV/Excel.
+
+### Epic I: Dashboard & xuất dữ liệu
+- **US-20 (P1) - Dashboard KPI và cảnh báo**
+  - *Với vai trò* chủ doanh nghiệp, *tôi muốn* dashboard tổng quan *để* theo dõi nhanh.
+  - **Acceptance Criteria:**
+    - Given dữ liệu mới, then KPI tự cập nhật theo thời gian thực hoặc ≤ 5 phút.
+    - Given có cảnh báo, then hiển thị vị trí ưu tiên và có link đến chứng từ.
+    - Given role khác nhau, then dashboard hiển thị KPI phù hợp quyền.
+
+- **US-21 (P1) - Xuất dữ liệu báo cáo**
+  - *Với vai trò* kế toán, *tôi muốn* xuất dữ liệu ra Excel/PDF *để* chia sẻ và lưu trữ.
+  - **Acceptance Criteria:**
+    - Given bộ lọc báo cáo, when xuất, then file phản ánh đúng bộ lọc.
+    - Given xuất PDF, then định dạng chuẩn in ấn, có logo công ty.
+    - Given xuất dữ liệu nhạy cảm, then ghi audit log thao tác xuất.
+
