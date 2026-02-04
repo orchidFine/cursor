@@ -1,269 +1,269 @@
 # AI-Driven Hyper-Local ERP (Vietnam) - PRD v1.0
 
-## 0) Tong quan nhanh (One-pager)
-**Tam nhin:** Xay dung he thong ERP "Hyper-Local" cho Viet Nam, tu dong hoa nghiep vu ke toan - kho - CRM bang AI, dam bao tuan thu Thong tu 200/2014/TT-BTC va ket noi he sinh thai dia phuong (hoa don dien tu, ngan hang, Zalo Mini App).
+## 0) Tổng quan nhanh (One-pager)
+**Tầm nhìn:** Xây dựng hệ thống ERP "Hyper-Local" cho Việt Nam, tự động hóa nghiệp vụ kế toán - kho - CRM bằng AI, đảm bảo tuân thủ Thông tư 200/2014/TT-BTC và kết nối hệ sinh thái địa phương (hóa đơn điện tử, ngân hàng, Zalo Mini App).
 
-**Gia tri khac biet:**
-- **Verify-Only**: ke toan chi can xac nhan, AI tu dong boc tach va dinh khoan.
-- **Modular Microservices**: mua theo module, phu hop doanh nghiep nho/SME.
-- **Headless ERP**: API-first, tich hop nhanh Mobile/Zalo/Website.
+**Giá trị khác biệt:**
+- **Verify-Only**: kế toán chỉ cần xác nhận, AI tự động bóc tách và định khoản.
+- **Modular Microservices**: mua theo mô-đun, phù hợp doanh nghiệp nhỏ/SME.
+- **Headless ERP**: API-first, tích hợp nhanh Mobile/Zalo/Website.
 
-**Muc tieu kinh doanh:** Giam 80% thoi gian nhap lieu, giam 90% sai sot, tang toc do dong so dong tien, dat 10-20 khach hang Early Adopters trong 12 thang.
+**Mục tiêu kinh doanh:** Giảm 80% thời gian nhập liệu, giảm 90% sai sót, tăng tốc độ đóng sổ dòng tiền, đạt 10-20 khách hàng Early Adopters trong 12 tháng.
 
-**Doi tuong chinh:** Chu doanh nghiep, ke toan truong, nhan vien ke toan, quan ly kho, giam doc.
-
----
-
-## 1) Van de can giai quyet
-1. Ke toan nhap lieu thu cong, de sai sot va ton nhieu thoi gian.
-2. Doanh nghiep nho/SME kho tiep can ERP do chi phi va do phuc tap.
-3. Hien tai thieu giai phap tuan thu chuan Viet Nam (Thong tu 200, hoa don dien tu, chu ky so).
-4. Thi truong can giai phap ket noi he sinh thai dia phuong (Zalo, ngan hang, nha cung cap hoa don).
+**Đối tượng chính:** Chủ doanh nghiệp, kế toán trưởng, nhân viên kế toán, quản lý kho, giám đốc.
 
 ---
 
-## 2) Pham vi va nguyen tac thiet ke
-**Pham vi (In-scope):**
-- Ke toan tong hop + ke toan AI (OCR, NLP, auto-posting).
-- Quan ly kho va mua ban co ban.
-- CRM co ban, phan quyen, audit log.
-- Tich hop hoa don dien tu, ngan hang (open banking), Zalo Mini App.
-- Bao cao tai chinh tu dong theo TT200.
+## 1) Vấn đề cần giải quyết
+1. Kế toán nhập liệu thủ công, dễ sai sót và tốn nhiều thời gian.
+2. Doanh nghiệp nhỏ/SME khó tiếp cận ERP do chi phí và độ phức tạp.
+3. Hiện tại thiếu giải pháp tuân thủ chuẩn Việt Nam (Thông tư 200, hóa đơn điện tử, chữ ký số).
+4. Thị trường cần giải pháp kết nối hệ sinh thái địa phương (Zalo, ngân hàng, nhà cung cấp hóa đơn).
 
-**Ngoai pham vi (Out-of-scope) giai doan 1-2:**
-- HRM day du, quan ly du an phuc tap, BI nang cao, ERP cho tap doan lon.
+---
 
-**Nguyen tac thiet ke:**
-- **Verification-first** (nguoi dung xac nhan thay vi nhap).
-- **Compliance by default** (tuan thu TT200, truy vet day du).
-- **API-first** (headless, ket noi nhanh).
-- **Simple by default** (UI toi thieu buoc, giam toc do on-boarding).
+## 2) Phạm vi và nguyên tắc thiết kế
+**Phạm vi (In-scope):**
+- Kế toán tổng hợp + kế toán AI (OCR, NLP, auto-posting).
+- Quản lý kho và mua bán cơ bản.
+- CRM cơ bản, phân quyền, audit log.
+- Tích hợp hóa đơn điện tử, ngân hàng (open banking), Zalo Mini App.
+- Báo cáo tài chính tự động theo TT200.
+
+**Ngoài phạm vi (Out-of-scope) giai đoạn 1-2:**
+- HRM đầy đủ, quản lý dự án phức tạp, BI nâng cao, ERP cho tập đoàn lớn.
+
+**Nguyên tắc thiết kế:**
+- **Verification-first** (người dùng xác nhận thay vì nhập).
+- **Compliance by default** (tuân thủ TT200, truy vết đầy đủ).
+- **API-first** (headless, kết nối nhanh).
+- **Simple by default** (UI tối thiểu bước, giảm thời gian on-boarding).
 
 ---
 
 ## 3) Persona & Job-to-be-done
-1. **Chu doanh nghiep (Owner)**: can biet dong tien, loi nhuan, no phai thu/phai tra theo thoi gian thuc.
-2. **Ke toan truong**: muon giam nhap lieu, dam bao dung luat, de doi soat.
-3. **Nhan vien ke toan**: xu ly hoa don nhanh, AI goi y dinh khoan chinh xac.
-4. **Quan ly kho**: theo doi ton kho va canh bao thieu hang.
-5. **Giam doc**: phe duyet chi phi/hoa don nhanh tren Zalo/di dong.
+1. **Chủ doanh nghiệp (Owner)**: cần biết dòng tiền, lợi nhuận, nợ phải thu/phải trả theo thời gian thực.
+2. **Kế toán trưởng**: muốn giảm nhập liệu, đảm bảo đúng luật, dễ đối soát.
+3. **Nhân viên kế toán**: xử lý hóa đơn nhanh, AI gợi ý định khoản chính xác.
+4. **Quản lý kho**: theo dõi tồn kho và cảnh báo thiếu hàng.
+5. **Giám đốc**: phê duyệt chi phí/hóa đơn nhanh trên Zalo/di động.
 
 ---
 
-## 4) Logic tong the (end-to-end)
-### 4.1 Luong du lieu chinh (Verify-Only)
-1. **Input**: hoa don giay (anh), PDF (email), e-invoice (API).
-2. **AI Extraction**: OCR + NLP boc tach MST, ten Nha cung cap, danh muc, thue, tong.
-3. **Validation**: kiem tra tinh hop le voi co quan thue, chong trung lap.
-4. **Auto-Categorization**: goi y dinh khoan theo lich su giao dich va chinh sach ke toan.
-5. **Review & Approval**: ke toan xac nhan; cap quan ly phe duyet (Zalo).
-6. **Posting**: ghi so cai (double-entry), cap nhat kho, so quy.
-7. **Reporting**: tu dong cap nhat BCTC, thue GTGT, cashflow.
-8. **Feedback Loop**: AI hoc tu cac sua doi cua ke toan.
+## 4) Logic tổng thể (end-to-end)
+### 4.1 Luồng dữ liệu chính (Verify-Only)
+1. **Input**: hóa đơn giấy (ảnh), PDF (email), e-invoice (API).
+2. **AI Extraction**: OCR + NLP bóc tách MST, tên Nhà cung cấp, danh mục, thuế, tổng.
+3. **Validation**: kiểm tra tính hợp lệ với cơ quan thuế, chống trùng lặp.
+4. **Auto-Categorization**: gợi ý định khoản theo lịch sử giao dịch và chính sách kế toán.
+5. **Review & Approval**: kế toán xác nhận; cấp quản lý phê duyệt (Zalo).
+6. **Posting**: ghi sổ cái (double-entry), cập nhật kho, sổ quỹ.
+7. **Reporting**: tự động cập nhật BCTC, thuế GTGT, cashflow.
+8. **Feedback Loop**: AI học từ các sửa đổi của kế toán.
 
-### 4.2 Kien truc tong the
+### 4.2 Kiến trúc tổng thể
 - **Microservices**: Accounting, Inventory, CRM, Auth/RBAC, Document Ingestion, AI Engine, Reporting, Integration Hub.
-- **Data Layer**: Database theo double-entry bookkeeping, audit trail bat buoc.
+- **Data Layer**: Database theo double-entry bookkeeping, audit trail bắt buộc.
 - **Headless**: Frontend web + mobile + Zalo Mini App qua API Gateway.
 - **Integration Hub**: E-invoice providers (Misa/VNPT/Viettel), Open Banking.
 
 ---
 
-## 5) Module va chuc nang cot loi
-### 5.1 Ke toan AI (AI-Powered Accounting)
-**Tinh nang:**
-- Smart Ledger: tu dong cap nhat so cai theo thoi gian thuc.
-- AI Reconciliation: doi soat sao ke ngan hang tu dong.
-- Tax Compliance: ket xuat BCTC va to khai thue theo TT200.
-- Cashflow Forecast: du bao dong tien 30-60 ngay.
+## 5) Mô-đun và chức năng cốt lõi
+### 5.1 Kế toán AI (AI-Powered Accounting)
+**Tính năng:**
+- Smart Ledger: tự động cập nhật sổ cái theo thời gian thực.
+- AI Reconciliation: đối soát sao kê ngân hàng tự động.
+- Tax Compliance: kết xuất BCTC và tờ khai thuế theo TT200.
+- Cashflow Forecast: dự báo dòng tiền 30-60 ngày.
 
-**Control Points bat buoc:**
-- De-duplication (chong trung lap).
-- Risk Alert (canh bao nha cung cap nam trong danh sach den).
-- Audit Log (ai phe duyet, AI goi y gi, ai sua doi).
+**Control Points bắt buộc:**
+- De-duplication (chống trùng lặp).
+- Risk Alert (cảnh báo nhà cung cấp nằm trong danh sách đen).
+- Audit Log (ai phê duyệt, AI gợi ý gì, ai sửa đổi).
 
-### 5.2 Quan ly kho
-- Nhap/xuat, chuyen kho, canh bao ton kho thap.
-- Lien ket dinh khoan tu dong khi phat sinh nghiep vu mua/ban.
+### 5.2 Quản lý kho
+- Nhập/xuất, chuyển kho, cảnh báo tồn kho thấp.
+- Liên kết định khoản tự động khi phát sinh nghiệp vụ mua/bán.
 
-### 5.3 CRM co ban
-- Quan ly khach hang, bao gia, don hang.
-- Ket noi voi ke toan de tao but toan tu dong.
+### 5.3 CRM cơ bản
+- Quản lý khách hàng, báo giá, đơn hàng.
+- Kết nối với kế toán để tạo bút toán tự động.
 
-### 5.4 Tich hop
-- Hoa don dien tu, chu ky so.
+### 5.4 Tích hợp
+- Hóa đơn điện tử, chữ ký số.
 - Open Banking (bank statement, payment).
-- Zalo Mini App (phe duyet nhanh).
+- Zalo Mini App (phê duyệt nhanh).
 
 ---
 
-## 6) Yeu cau phi chuc nang
-- **Bao mat**: ISO/IEC 27001 (giai doan 3), ma hoa du lieu nhay cam.
-- **Hieu nang**: OCR xu ly trong 30-60s/hoa don.
-- **Availability**: 99.5% cho giai doan 1-2.
-- **Auditability**: truy vet 100% thao tac.
+## 6) Yêu cầu phi chức năng
+- **Bảo mật**: ISO/IEC 27001 (giai đoạn 3), mã hóa dữ liệu nhạy cảm.
+- **Hiệu năng**: OCR xử lý trong 30-60s/hóa đơn.
+- **Availability**: 99.5% cho giai đoạn 1-2.
+- **Auditability**: truy vết 100% thao tác.
 
 ---
 
-## 7) Roadmap 24 thang (dong bo voi logic tong the)
-**Giai doan 1 (Th1-6) - Core Foundation**
-- Xay dung Microservices + Cloud infra.
-- Module Ke toan tong hop + Quan ly kho.
-- Tich hop e-invoice, chu ky so.
-- CRM co ban + phan quyen, alpha test.
+## 7) Roadmap 24 tháng (đồng bộ với logic tổng thể)
+**Giai đoạn 1 (Th1-6) - Core Foundation**
+- Xây dựng Microservices + Cloud infra.
+- Mô-đun Kế toán tổng hợp + Quản lý kho.
+- Tích hợp e-invoice, chữ ký số.
+- CRM cơ bản + phân quyền, alpha test.
 
-**Giai doan 2 (Th7-12) - AI & MVP**
-- OCR + NLP cho hoa don.
-- Zalo Mini App phe duyet.
+**Giai đoạn 2 (Th7-12) - AI & MVP**
+- OCR + NLP cho hóa đơn.
+- Zalo Mini App phê duyệt.
 - MVP cho 10-20 Early Adopters.
 
-**Giai doan 3 (Th13-18) - Optimization & Vertical Expansion**
-- Cashflow Forecast + canh bao ton kho.
-- MES don gian cho xuong nho.
-- Tang cuong bao mat (ISO 27001).
+**Giai đoạn 3 (Th13-18) - Optimization & Vertical Expansion**
+- Cashflow Forecast + cảnh báo tồn kho.
+- MES đơn giản cho xưởng nhỏ.
+- Tăng cường bảo mật (ISO 27001).
 
-**Giai doan 4 (Th19-24) - Ecosystem & Fintech**
-- Open API cho ben thu 3 (sàn, van chuyen).
-- Embedded Finance (hop tac ngan hang).
-
----
-
-## 8) Chi so thanh cong (KPI)
-- Giam 80% thoi gian nhap lieu.
-- Giam 90% sai sot ke toan.
-- 95% hoa don duoc AI dinh khoan dung ngay lan dau sau 6 thang.
-- 10-20 khach hang Early Adopters (MVP).
-- NPS > 40 cho nhom SME.
+**Giai đoạn 4 (Th19-24) - Ecosystem & Fintech**
+- Open API cho bên thứ 3 (sàn, vận chuyển).
+- Embedded Finance (hợp tác ngân hàng).
 
 ---
 
-## 9) UI/UX - Thiet ke thong tin va wireframe (ASCII)
-### 9.1 Nguyen tac UI/UX
-- So buoc toi thieu, uu tien **Mot thao tac = Mot ket qua**.
-- Truc quan thong tin tai chinh: bieu do, canh bao, tinh trang dong tien.
-- Workflows ro rang: **Hop thu chung tu -> AI xu ly -> Xac nhan -> Phe duyet -> Ghi so**.
+## 8) Chỉ số thành công (KPI)
+- Giảm 80% thời gian nhập liệu.
+- Giảm 90% sai sót kế toán.
+- 95% hóa đơn được AI định khoản đúng ngay lần đầu sau 6 tháng.
+- 10-20 khách hàng Early Adopters (MVP).
+- NPS > 40 cho nhóm SME.
 
-### 9.2 Thong tin kien truc (Information Architecture)
-1. Dashboard
-2. Hop thu chung tu (Document Inbox)
-3. Hoa don & Dinh khoan
-4. So cai (Ledger)
-5. Bao cao (BCTC/Thue)
-6. Dong tien (Cashflow)
+---
+
+## 9) UI/UX - Thiết kế thông tin và wireframe (ASCII)
+### 9.1 Nguyên tắc UI/UX
+- Số bước tối thiểu, ưu tiên **Một thao tác = Một kết quả**.
+- Trực quan thông tin tài chính: biểu đồ, cảnh báo, tình trạng dòng tiền.
+- Workflows rõ ràng: **Hộp thư chứng từ -> AI xử lý -> Xác nhận -> Phê duyệt -> Ghi sổ**.
+
+### 9.2 Thông tin kiến trúc (Information Architecture)
+1. Dashboard (Bảng điều khiển)
+2. Hộp thư chứng từ (Document Inbox)
+3. Hóa đơn & Định khoản
+4. Sổ cái (Ledger)
+5. Báo cáo (BCTC/Thuế)
+6. Dòng tiền (Cashflow)
 7. Kho
 8. CRM
-9. Tich hop & Cai dat
+9. Tích hợp & Cài đặt
 
 ### 9.3 Wireframe: Web Dashboard
 ```
 +--------------------------------------------------------------------------------+
-| LOGO | Dashboard | Invoices | Ledger | Reports | Inventory | CRM | Settings   |
+| LOGO | Bảng điều khiển | Hóa đơn | Sổ cái | Báo cáo | Kho | CRM | Cài đặt       |
 +--------------------------------------------------------------------------------+
-| KPI Cards: Doanh thu | Chi phi | Dong tien | Ton kho | Cong no             |
+| KPI Cards: Doanh thu | Chi phí | Dòng tiền | Tồn kho | Công nợ               |
 |--------------------------------------------------------------------------------|
-| [Pie Chart: Co cau chi phi]     | [Line Chart: Dong tien 30 ngay]             |
+| [Pie Chart: Cơ cấu chi phí]      | [Line Chart: Dòng tiền 30 ngày]             |
 |--------------------------------------------------------------------------------|
-| Alerts: (1) Hoa don trung lap  (2) Nha cung cap canh bao                       |
+| Alerts: (1) Hóa đơn trùng lặp  (2) Nhà cung cấp cảnh báo                       |
 |--------------------------------------------------------------------------------|
-| Tasks: 5 Hoa don cho xac nhan  | 2 Phe duyet cho giam doc                     |
-+--------------------------------------------------------------------------------+
-```
-
-### 9.4 Wireframe: Hop thu chung tu (Document Inbox)
-```
-+--------------------------------------------------------------------------------+
-| Filters: [All] [Chua xu ly] [Can phe duyet] [Da ghi so]                       |
-| Search: [__________]  Upload: [Scan] [PDF] [Email]                            |
-|--------------------------------------------------------------------------------|
-| Doc ID | Nha cung cap | Tong tien | AI Status | Action                        |
-|--------------------------------------------------------------------------------|
-| #INV01 | Cong ty A    | 12,000,000| Ready     | [Review]                      |
-| #INV02 | Cong ty B    |  5,500,000| Risk      | [Review]                      |
+| Tasks: 5 Hóa đơn chờ xác nhận  | 2 Phê duyệt cho giám đốc                      |
 +--------------------------------------------------------------------------------+
 ```
 
-### 9.5 Wireframe: Man hinh Review & Dinh khoan
+### 9.4 Wireframe: Hộp thư chứng từ (Document Inbox)
+```
++--------------------------------------------------------------------------------+
+| Bộ lọc: [Tất cả] [Chưa xử lý] [Cần phê duyệt] [Đã ghi sổ]                     |
+| Tìm kiếm: [__________]  Tải lên: [Scan] [PDF] [Email]                         |
+|--------------------------------------------------------------------------------|
+| Doc ID | Nhà cung cấp | Tổng tiền | Trạng thái AI | Thao tác                   |
+|--------------------------------------------------------------------------------|
+| #INV01 | Công ty A    | 12,000,000| Sẵn sàng      | [Review]                   |
+| #INV02 | Công ty B    |  5,500,000| Rủi ro        | [Review]                   |
++--------------------------------------------------------------------------------+
+```
+
+### 9.5 Wireframe: Màn hình Review & Định khoản
 ```
 +------------------------------+-----------------------------------------------+
-| Preview Hoa Don (image/PDF) | AI Extraction (editable)                       |
+| Xem trước Hóa đơn (image/PDF)| Trích xuất AI (có thể sửa)                    |
 |------------------------------|-----------------------------------------------|
 |                              | MST: __________                               |
-|                              | Nha cung cap: ________                        |
-|                              | Tong tien: ________                            |
-|                              | Thue: ________                                 |
+|                              | Nhà cung cấp: ________                        |
+|                              | Tổng tiền: ________                           |
+|                              | Thuế: ________                                |
 |------------------------------|-----------------------------------------------|
-| AI Suggested Posting         | Action                                        |
-| No 642 / Co 111              | [Confirm] [Edit] [Reject]                     |
-| Kho: VAN_PHONG_PHAM          | [Send for Approval]                           |
+| Gợi ý định khoản             | Thao tác                                      |
+| Nợ 642 / Có 111              | [Xác nhận] [Sửa] [Từ chối]                    |
+| Kho: VĂN_PHÒNG_PHẨM          | [Gửi phê duyệt]                               |
 +------------------------------+-----------------------------------------------+
 ```
 
-### 9.6 Wireframe: Ledger & Reporting
+### 9.6 Wireframe: Sổ cái & Báo cáo
 ```
 +--------------------------------------------------------------------------------+
-| Ledger Filter: [Thang] [Loai tai khoan] [Trang thai]                          |
+| Bộ lọc Sổ cái: [Tháng] [Loại tài khoản] [Trạng thái]                          |
 |--------------------------------------------------------------------------------|
-| Ngay | Dien giai | Tai khoan No | Tai khoan Co | So tien                       |
+| Ngày | Diễn giải | Tài khoản Nợ | Tài khoản Có | Số tiền                       |
 |--------------------------------------------------------------------------------|
-| 05/02| Hoa don A | 642          | 111          | 12,000,000                    |
+| 05/02| Hóa đơn A | 642          | 111          | 12,000,000                    |
 |--------------------------------------------------------------------------------|
-| [Export: Excel] [Export: PDF] [Submit Tax Report]                              |
+| [Xuất: Excel] [Xuất: PDF] [Nộp báo cáo thuế]                                   |
 +--------------------------------------------------------------------------------+
 ```
 
-### 9.7 Wireframe: Mobile/Zalo Mini App (Phe duyet nhanh)
+### 9.7 Wireframe: Mobile/Zalo Mini App (Phê duyệt nhanh)
 ```
 +---------------------------+
-| Pending Approval (2)      |
+| Chờ phê duyệt (2)         |
 |---------------------------|
-| Hoa don #INV02            |
+| Hóa đơn #INV02            |
 | 5,500,000 VND             |
-| [Approve] [Reject]        |
+| [Duyệt] [Từ chối]         |
 |---------------------------|
-| Hoa don #INV03            |
+| Hóa đơn #INV03            |
 | 3,200,000 VND             |
-| [Approve] [Reject]        |
+| [Duyệt] [Từ chối]         |
 +---------------------------+
 ```
 
 ---
 
-## 10) Luong UI/UX chinh (User Flows)
-1. **Scan-to-Post (Nhan vien -> AI -> Ke toan -> Giam doc)**
-   - Scan hoa don -> AI boc tach -> Ke toan confirm -> Zalo phe duyet -> ghi so.
+## 10) Luồng UI/UX chính (User Flows)
+1. **Scan-to-Post (Nhân viên -> AI -> Kế toán -> Giám đốc)**
+   - Quét hóa đơn -> AI bóc tách -> Kế toán xác nhận -> Zalo phê duyệt -> ghi sổ.
 2. **Bank Reconciliation**
-   - Dong bo sao ke -> AI match but toan -> ke toan xac nhan -> cap nhat ledger.
+   - Đồng bộ sao kê -> AI đối soát bút toán -> kế toán xác nhận -> cập nhật ledger.
 3. **Cashflow Forecast**
-   - Thu/chi qua khu -> AI du bao -> canh bao thieu hut -> goi y hanh dong.
+   - Thu/chi quá khứ -> AI dự báo -> cảnh báo thiếu hụt -> gợi ý hành động.
 
 ---
 
-## 11) Yeu cau ky thuat (Tech Spec tom tat)
-- **Database**: Double-entry bookkeeping, audit table bat buoc.
+## 11) Yêu cầu kỹ thuật (Tech Spec tóm tắt)
+- **Cơ sở dữ liệu**: Double-entry bookkeeping, bảng audit bắt buộc.
 - **AI Stack**: OCR + NLP + auto-categorization + feedback loop.
 - **API**: REST/GraphQL, webhook, Open API.
-- **Integrations**: Misa/VNPT/Viettel, bank open API.
+- **Tích hợp**: Misa/VNPT/Viettel, bank open API.
 
 ---
 
-## 12) RUI RO & GIAI PHAP
-1. **OCR sai** -> phan vung bat buoc + human verify.
-2. **Sai so ke toan** -> audit log + auto-reconcile.
-3. **Tuan thu thue** -> kiem tra dinh ky theo TT200.
-4. **Khong du adoption** -> onboarding don gian, pricing theo module.
+## 12) Rủi ro & Giải pháp
+1. **OCR sai** -> phân vùng bắt buộc + xác minh bởi người.
+2. **Sai sổ kế toán** -> audit log + auto-reconcile.
+3. **Tuân thủ thuế** -> kiểm tra định kỳ theo TT200.
+4. **Tỷ lệ sử dụng thấp** -> onboarding đơn giản, pricing theo mô-đun.
 
 ---
 
-## 13) Tieu chi nghiem thu (Acceptance Criteria)
-- 80% hoa don duoc AI boc tach dung ngay lan dau.
-- 95% giao dich duoc ghi so khong can chinh sua.
-- Thoi gian xu ly hoa don < 2 phut/hoa don.
-- Report TT200 tao tu dong 1 click.
+## 13) Tiêu chí nghiệm thu (Acceptance Criteria)
+- 80% hóa đơn được AI bóc tách đúng ngay lần đầu.
+- 95% giao dịch được ghi sổ không cần chỉnh sửa.
+- Thời gian xử lý hóa đơn < 2 phút/hóa đơn.
+- Báo cáo TT200 tạo tự động 1 lần bấm.
 
 ---
 
-## 14) Ke hoach quan ly thuc thi
+## 14) Kế hoạch quản lý thực thi
 - Jira/ClickUp cho backlog, roadmap.
-- Demo 2 tuan/lan, feedback loop tu Early Adopters.
-- QA automation cho workflow ke toan.
+- Demo 2 tuần/lần, vòng phản hồi từ Early Adopters.
+- QA automation cho workflow kế toán.
 
